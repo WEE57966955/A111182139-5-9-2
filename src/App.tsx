@@ -151,27 +151,50 @@ export default function App() {
               </div>
               <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-8 leading-tight">
                 我是 A111182139 <br/>
-                <span className="text-blue-600">一名熱衷於創新的大學生</span>
+                <span className="text-blue-600">國立高雄科技大學 航技系</span>
               </h2>
-              <div className="space-y-6 text-gray-500 text-lg leading-relaxed">
+              <div className="space-y-6 text-gray-500 text-lg leading-relaxed text-justify">
                 <p>
-                  我目前就讀於國立高雄科技大學（NKUST）。在求學過程中，我一直致力於探索數位技術與創意設計的結合。對我而言，技術不僅是解決問題的工具，更是表達創意的媒材。
+                  目前就讀於國立高雄科技大學航技系，航海科五專部四年級。對於課業我始終抱持認真態度對待，以獲得最好的成果。在學習的過程中，我熟練地掌握了例如：航海學、電子航海、羅經學等需要專業知識來完成的技能，我也了解如何處理航海上所需要的專業分工。
                 </p>
                 <p>
-                  我的興趣相當廣泛，從網頁開發、多媒體編輯到最近深感興趣的 AI 生成技術。我喜歡挑戰新事物，並透過不斷的實踐來精進自己的專業能力。在這個快速變遷的時代，我保持著好奇心，持續學習並優化自己的作品。
+                  從證照課程、課堂所學以及老師所分享的事物中，讓我對於航海這件事產生了十分濃厚的興趣。我深知航海工作所需面對的高度職業素養以及抗壓性，因此遇到困難時我會想盡辦法處理，以獲得最好的成果而不是放棄。
+                </p>
+                <p>
+                  我始終保持著學習的心態來面對未來的所有事物。未來，我希望依靠自己的專業知識，在熟悉的領域中創造屬於自己的價值；同時，我也希望能盡力回饋社會，創造正向的社會影響。
                 </p>
               </div>
               
-              <div className="grid grid-cols-2 gap-6 mt-12">
+              {/* Language Skills from Image */}
+              <div className="mt-12">
+                <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                  <span className="bg-slate-600 text-white px-3 py-1 rounded text-lg">語言能力</span>
+                </h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-8 border-b border-gray-100 border-dashed">
+                  {[
+                    { lang: "英文", level: "普通" },
+                    { lang: "日文", level: "略懂" },
+                    { lang: "台語", level: "普通" },
+                    { lang: "中文", level: "精通" }
+                  ].map((l, i) => (
+                    <div key={i} className="flex items-center gap-2">
+                      <span className="font-bold text-gray-700">{l.lang}</span>
+                      <span className="bg-gray-200 text-gray-500 px-2 py-0.5 rounded text-xs font-medium">{l.level}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
                 <div className="p-6 bg-slate-50 rounded-2xl border border-gray-100">
                   <BookOpen className="text-blue-600 mb-4" size={28} />
-                  <h4 className="font-bold text-gray-900 mb-2">學術背景</h4>
-                  <p className="text-sm text-gray-500">專注於多媒體與通訊技術的整合應用，追求專業知識的深度。</p>
+                  <h4 className="font-bold text-gray-900 mb-2">航海專業</h4>
+                  <p className="text-sm text-gray-500">熟練航海學、羅經學等專業科目，重視知識深度與實務應用。</p>
                 </div>
                 <div className="p-6 bg-slate-50 rounded-2xl border border-gray-100">
                   <Layers className="text-blue-600 mb-4" size={28} />
-                  <h4 className="font-bold text-gray-900 mb-2">實踐精神</h4>
-                  <p className="text-sm text-gray-500">具備基礎專案規劃與團隊溝通能力，重視每一個細節的呈現。</p>
+                  <h4 className="font-bold text-gray-900 mb-2">職業抗壓</h4>
+                  <p className="text-sm text-gray-500">具備高度抗壓性與解決困難的韌性，面對挑戰不輕言放棄。</p>
                 </div>
               </div>
             </motion.div>
@@ -179,13 +202,13 @@ export default function App() {
             <motion.div {...SECTION_ANIMATION} transition={{ delay: 0.2 }} className="lg:sticky lg:top-32">
               <div className="bg-gray-900 text-white p-10 md:p-14 rounded-[40px] shadow-2xl relative overflow-hidden">
                 <div className="relative z-10">
-                  <h4 className="text-xs font-bold text-blue-400 uppercase tracking-[0.3em] mb-12">能力與專長 / Expertise</h4>
+                  <h4 className="text-xs font-bold text-blue-400 uppercase tracking-[0.3em] mb-12">專業技能 / Nautical Skills</h4>
                   <div className="space-y-8">
                     {[
-                      { name: "網頁開發 / Web Development", value: 85 },
-                      { name: "多媒體設計 / Multimedia Design", value: 90 },
-                      { name: "AI 工具應用 / AI Integration", value: 95 },
-                      { name: "行程規劃 / Itinerary Planning", value: 80 }
+                      { name: "航海學 / Navigation", value: 90 },
+                      { name: "電子航海 / Electronic Navigation", value: 85 },
+                      { name: "羅經學 / Compass Correction", value: 88 },
+                      { name: "抗壓性與處理能力 / Stress Management", value: 95 }
                     ].map((skill, index) => (
                       <div key={index} className="space-y-3">
                         <div className="flex justify-between text-sm">
